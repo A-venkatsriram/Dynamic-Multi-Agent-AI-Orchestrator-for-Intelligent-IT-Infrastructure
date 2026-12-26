@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Operations Command Centre — Dynamic IT Operations Orchestrator</title>
+  <meta name="description" content="Multi-agent infrastructure monitoring, predictive failure intelligence, verified auto-remediation, resource optimization and research analytics." />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/sidebar.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="top-nav">
+      <div class="brand">
+        <img src="/assets/logo.svg" alt="ITOps Command Centre logo" />
+        <span class="brand-name">ITOps Command Centre</span>
+      </div>
+
+      <div class="status-strip" id="top-status">
+        <span class="badge badge-muted" id="orchestrator-badge"><span class="badge-dot"></span> <span class="badge-long">Orchestrator: --</span><span class="badge-short">Orchestrator: --</span></span>
+        <span class="badge badge-muted" id="api-badge"><span class="badge-dot"></span> <span class="badge-long">API: Connecting</span><span class="badge-short">Connecting</span></span>
+        <span class="badge badge-muted" id="refresh-badge">Auto-refresh: --</span>
+        <span id="last-updated">Last updated: --</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-sm btn-ghost btn-icon" id="btn-manual-refresh" type="button" title="Refresh current page" aria-label="Refresh current page">
+          <i data-lucide="refresh-cw"></i>
+        </button>
+        <button class="btn btn-sm btn-secondary btn-icon" id="btn-collapse-sidebar" type="button" title="Collapse navigation sidebar" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand">
+          <img src="/assets/logo.svg" alt="" />
+          <span>ITOps Command Centre</span>
+        </div>
+        <div class="sidebar-scroll">
+          <div class="nav-section-title">Command Centre</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link active" href="#overview" data-page="overview"><i data-lucide="layout-dashboard" class="nav-icon"></i><span class="nav-label">Overview</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#infrastructure" data-page="infrastructure"><i data-lucide="server" class="nav-icon"></i><span class="nav-label">Infrastructure Monitoring</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#agents" data-page="agents"><i data-lucide="cpu" class="nav-icon"></i><span class="nav-label">Agent Control Centre</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#incidents" data-page="incidents"><i data-lucide="alert-circle" class="nav-icon"></i><span class="nav-label">Incident Management</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#predictions" data-page="predictions"><i data-lucide="activity" class="nav-icon"></i><span class="nav-label">Predictive Intelligence</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#remediation" data-page="remediation"><i data-lucide="shield-check" class="nav-icon"></i><span class="nav-label">Remediation Centre</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#optimization" data-page="optimization"><i data-lucide="bar-chart-3" class="nav-icon"></i><span class="nav-label">Resource Optimization</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#analytics" data-page="analytics"><i data-lucide="flask-conical" class="nav-icon"></i><span class="nav-label">Research &amp; Analytics</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-footer">
+          <div class="sidebar-setting">
+            <label for="refresh-interval-select">Auto-refresh interval</label>
+            <select id="refresh-interval-select" title="Choose how often live data is refreshed">
+              <option value="5">Every 5 seconds</option>
+              <option value="10">Every 10 seconds</option>
+              <option value="15">Every 15 seconds</option>
+              <option value="30">Every 30 seconds</option>
+              <option value="60">Every 60 seconds</option>
+              <option value="off">Off (manual refresh only)</option>
+            </select>
+          </div>
+          <div class="nav-section-title" style="padding:0 0 6px 0;">API Connection</div>
+          <div class="api-status"><span class="badge badge-muted" id="sidebar-api-badge"><span class="badge-dot"></span> Connecting</span></div>
+          <div style="margin-top:12px; font-size:0.7rem;">Multi-agent AIOps &bull; v0.1.0<br/>All data is served live from the FastAPI backend.</div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div class="connection-banner hidden" id="conn-banner" role="status" aria-live="polite">
+          <span id="conn-icon" data-lucide="wifi-off" style="width:15px;height:15px;"></span>
+          <span id="conn-text">Checking backend connection…</span>
+          <button class="btn btn-sm btn-secondary" id="conn-retry" type="button">Retry</button>
+        </div>
+
+        <div class="page-header">
+          <h1 id="page-title">Overview</h1>
+          <p class="page-subtitle" id="page-subtitle">System operational status and key performance indicators.</p>
+          <div class="page-meta" id="page-meta"></div>
+        </div>
+
+        <div id="page-content">
+          <div class="card"><div class="card-body"><span class="loading"><span class="loader"></span> Loading live data from backend…</span></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/router.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/overview.js"></script>
+  <script src="/js/pages/infrastructure.js"></script>
+  <script src="/js/pages/agents.js"></script>
+  <script src="/js/pages/incidents.js"></script>
+  <script src="/js/pages/predictions.js"></script>
+  <script src="/js/pages/remediation.js"></script>
+  <script src="/js/pages/optimization.js"></script>
+  <script src="/js/pages/analytics.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1673 @@
+{
+  "schema_version": "2.0",
+  "experiment_timestamp": "2026-12-23T07:07:10.358534+00:00",
+  "config": {
+    "trials": 3,
+    "base_seed": 2026,
+    "sla_target_seconds": 3.0,
+    "manual_repair_delay_seconds": 6.0,
+    "execution_delay_range": [
+      0.5,
+      2.0
+    ],
+    "verification_delay_seconds": 0.1,
+    "rollback_delay_seconds": 0.1,
+    "observation_settle_seconds": 0.25,
+    "observation_gap_seconds": 0.02,
+    "remediation_timeout_seconds": 8.0,
+    "prediction_threshold": 0.75,
+    "output_path": "research_evaluation_report.json",
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "scenario_observations_per_trial": 13,
+    "fault_observations_per_trial": 7,
+    "non_fault_observations_per_trial": 6,
+    "baseline_thresholds": {
+      "cpu_utilization": 90.0,
+      "memory_utilization": 90.0,
+      "disk_utilization": 95.0,
+      "network_in_bytes": 5000000.0,
+      "p99_latency_ms": 1000.0,
+      "latency_ms": 500.0,
+      "error_rate": 0.05
+    }
+  },
+  "assumptions": [
+    "Both arms receive the identical labelled observation stream per seed; ground-truth labels are never placed in event payloads.",
+    "Reactive baseline = static thresholds + manual repair after a simulated 6.0s delay; no predictive model or automation.",
+    "Orchestrator = PredictiveAgent + RemediationAgent + ReportingAgent with a fresh, non-persisted model per trial.",
+    "Timescales are compressed for evaluation: automated remediation executes in 0.5-2.0s wall-clock; real deployments would use longer real durations.",
+    "SLA target is validated over resolved incidents only; unresolved, blocked and escalated incidents are reported separately.",
+    "Resource optimization savings are measured in a simulated capacity ledger before/after applying SCALE_IN/DOWNSIZE recommendations."
+  ],
+  "limitations": [
+    "Simulation-based evaluation; no production infrastructure or billing data.",
+    "Predictive model training labels are rule-derived weak labels, not verified incident outcomes.",
+    "High-impact remediation actions on critical resources without approval are blocked by design and therefore remain unresolved incidents.",
+    "Manual remediation time in the baseline is a parameter, not observed human data."
+  ],
+  "arms": {
+    "baseline": {
+      "label": "Reactive Baseline (static thresholds + manual remediation)",
+      "aggregate": {
+        "trials": 3,
+        "trials_detail": [
+          {
+            "arm": "baseline",
+            "trial": 0,
+            "seed": 2026,
+            "wall_duration_seconds": 6.213,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 4,
+                "fp": 2,
+                "fn": 2,
+                "tp": 5
+              },
+              "tp": 5,
+              "fp": 2,
+              "tn": 4,
+              "fn": 2,
+              "precision": 0.714286,
+              "recall": 0.714286,
+              "f1_score": 0.714286,
+              "accuracy": 0.692308,
+              "precision_percent": 71.43,
+              "recall_percent": 71.43,
+              "f1_score_percent": 71.43,
+              "accuracy_percent": 69.23,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.0,
+            "detections": 7,
+            "incidents": {
+              "total": 7,
+              "resolved": 7,
+              "failed": 0,
+              "blocked": 0,
+              "escalated": 0,
+              "manual_tasks_resolved": 7
+            },
+            "mttr_seconds": 6.0012,
+            "sla_adherence_percent": 0.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 7,
+            "incident_durations_seconds": [
+              6.0013,
+              6.0013,
+              6.0012,
+              6.0012,
+              6.0013,
+              6.0014,
+              6.0009
+            ],
+            "remediation_success_rate": 1.0,
+            "remediation_blocked": 0,
+            "optimization": null,
+            "notes": "Reactive baseline: static thresholds + manual repair after a simulated 6.0s delay; no predictor, no auto-remediation, no optimization engine."
+          },
+          {
+            "arm": "baseline",
+            "trial": 1,
+            "seed": 2027,
+            "wall_duration_seconds": 6.212,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 4,
+                "fp": 2,
+                "fn": 2,
+                "tp": 5
+              },
+              "tp": 5,
+              "fp": 2,
+              "tn": 4,
+              "fn": 2,
+              "precision": 0.714286,
+              "recall": 0.714286,
+              "f1_score": 0.714286,
+              "accuracy": 0.692308,
+              "precision_percent": 71.43,
+              "recall_percent": 71.43,
+              "f1_score_percent": 71.43,
+              "accuracy_percent": 69.23,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.0,
+            "detections": 7,
+            "incidents": {
+              "total": 7,
+              "resolved": 7,
+              "failed": 0,
+              "blocked": 0,
+              "escalated": 0,
+              "manual_tasks_resolved": 7
+            },
+            "mttr_seconds": 6.0014,
+            "sla_adherence_percent": 0.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 7,
+            "incident_durations_seconds": [
+              6.0017,
+              6.0014,
+              6.0014,
+              6.001,
+              6.0015,
+              6.0015,
+              6.0014
+            ],
+            "remediation_success_rate": 1.0,
+            "remediation_blocked": 0,
+            "optimization": null,
+            "notes": "Reactive baseline: static thresholds + manual repair after a simulated 6.0s delay; no predictor, no auto-remediation, no optimization engine."
+          },
+          {
+            "arm": "baseline",
+            "trial": 2,
+            "seed": 2028,
+            "wall_duration_seconds": 6.214,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 4,
+                "fp": 2,
+                "fn": 2,
+                "tp": 5
+              },
+              "tp": 5,
+              "fp": 2,
+              "tn": 4,
+              "fn": 2,
+              "precision": 0.714286,
+              "recall": 0.714286,
+              "f1_score": 0.714286,
+              "accuracy": 0.692308,
+              "precision_percent": 71.43,
+              "recall_percent": 71.43,
+              "f1_score_percent": 71.43,
+              "accuracy_percent": 69.23,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.0,
+            "detections": 7,
+            "incidents": {
+              "total": 7,
+              "resolved": 7,
+              "failed": 0,
+              "blocked": 0,
+              "escalated": 0,
+              "manual_tasks_resolved": 7
+            },
+            "mttr_seconds": 6.0013,
+            "sla_adherence_percent": 0.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 7,
+            "incident_durations_seconds": [
+              6.0016,
+              6.0017,
+              6.0007,
+              6.0014,
+              6.0014,
+              6.0007,
+              6.0013
+            ],
+            "remediation_success_rate": 1.0,
+            "remediation_blocked": 0,
+            "optimization": null,
+            "notes": "Reactive baseline: static thresholds + manual repair after a simulated 6.0s delay; no predictor, no auto-remediation, no optimization engine."
+          }
+        ],
+        "metrics": {
+          "precision": {
+            "n": 3,
+            "mean": 0.714286,
+            "std": 0.0,
+            "ci95_low": 0.714286,
+            "ci95_high": 0.714286,
+            "min": 0.714286,
+            "max": 0.714286,
+            "values": [
+              0.714286,
+              0.714286,
+              0.714286
+            ]
+          },
+          "recall": {
+            "n": 3,
+            "mean": 0.714286,
+            "std": 0.0,
+            "ci95_low": 0.714286,
+            "ci95_high": 0.714286,
+            "min": 0.714286,
+            "max": 0.714286,
+            "values": [
+              0.714286,
+              0.714286,
+              0.714286
+            ]
+          },
+          "f1_score": {
+            "n": 3,
+            "mean": 0.714286,
+            "std": 0.0,
+            "ci95_low": 0.714286,
+            "ci95_high": 0.714286,
+            "min": 0.714286,
+            "max": 0.714286,
+            "values": [
+              0.714286,
+              0.714286,
+              0.714286
+            ]
+          },
+          "accuracy": {
+            "n": 3,
+            "mean": 0.692308,
+            "std": 0.0,
+            "ci95_low": 0.692308,
+            "ci95_high": 0.692308,
+            "min": 0.692308,
+            "max": 0.692308,
+            "values": [
+              0.692308,
+              0.692308,
+              0.692308
+            ]
+          },
+          "mttr_seconds": {
+            "n": 3,
+            "mean": 6.0013,
+            "std": 0.0001,
+            "ci95_low": 6.001187,
+            "ci95_high": 6.001413,
+            "min": 6.0012,
+            "max": 6.0014,
+            "values": [
+              6.0012,
+              6.0014,
+              6.0013
+            ]
+          },
+          "sla_adherence_percent": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "remediation_success_rate": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "detection_latency_seconds": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "optimization_mean_measured_savings_percent": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "ci95_low": null,
+            "ci95_high": null,
+            "min": null,
+            "max": null,
+            "values": []
+          }
+        },
+        "confusion_matrix": {
+          "tn": 12,
+          "fp": 6,
+          "fn": 6,
+          "tp": 15
+        },
+        "pooled_classification": {
+          "precision": 0.714286,
+          "recall": 0.714286,
+          "f1_score": 0.714286,
+          "accuracy": 0.692308,
+          "precision_percent": 71.43,
+          "recall_percent": 71.43,
+          "f1_score_percent": 71.43,
+          "accuracy_percent": 69.23
+        },
+        "sample_counts": {
+          "observations_total": 39,
+          "faults_total": 21,
+          "non_faults_total": 18,
+          "predicted_positives_total": 21,
+          "true_positives_total": 15,
+          "false_positives_total": 6,
+          "true_negatives_total": 12,
+          "false_negatives_total": 6,
+          "incidents_total": 21,
+          "resolved_incidents_total": 21,
+          "failed_incidents_total": 0,
+          "blocked_incidents_total": 0,
+          "escalated_incidents_total": 0
+        }
+      }
+    },
+    "orchestrator": {
+      "label": "Full Orchestrator (predictive + auto-remediation + optimization)",
+      "aggregate": {
+        "trials": 3,
+        "trials_detail": [
+          {
+            "arm": "orchestrator",
+            "trial": 0,
+            "seed": 2026,
+            "wall_duration_seconds": 3.084,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 5,
+                "fp": 1,
+                "fn": 0,
+                "tp": 7
+              },
+              "tp": 7,
+              "fp": 1,
+              "tn": 5,
+              "fn": 0,
+              "precision": 0.875,
+              "recall": 1.0,
+              "f1_score": 0.933333,
+              "accuracy": 0.923077,
+              "precision_percent": 87.5,
+              "recall_percent": 100.0,
+              "f1_score_percent": 93.33,
+              "accuracy_percent": 92.31,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.011305,
+            "detections": 8,
+            "incidents": {
+              "total": 8,
+              "resolved": 6,
+              "failed": 0,
+              "blocked": 1,
+              "escalated": 1
+            },
+            "mttr_seconds": 1.37,
+            "sla_adherence_percent": 100.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 6,
+            "incident_durations_seconds": [],
+            "remediation_success_rate": 0.8571,
+            "remediation": {
+              "total": 8,
+              "executed": 7,
+              "successes": 6,
+              "failures": 1,
+              "blocked": 1,
+              "verified": 7,
+              "rollbacks": 0,
+              "success_rate_percent": 85.71
+            },
+            "policy": {
+              "verified_outcomes": 7,
+              "total_outcomes": 8,
+              "verified_success_rate": 0.857
+            },
+            "remediation_health": {
+              "execution_attempts": 7,
+              "execution_successes": 7,
+              "verifications_performed": 7,
+              "verification_passed": 6,
+              "blocked": 1,
+              "rollbacks": 0,
+              "escalations": 1
+            },
+            "optimization": {
+              "experiment": "simulated_capacity_ledger",
+              "recommendations_total": 6,
+              "by_decision": {
+                "scale_in": 4,
+                "scale_out": 2
+              },
+              "applied_count": 4,
+              "applied": [
+                {
+                  "resource_id": "opt-under-2026-0",
+                  "recommendation_id": "f4401f95-8f1a-45a6-8924-97dc1eef3430",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.8,
+                  "before": {
+                    "cpu_percent": 16.6,
+                    "memory_percent": 22.51,
+                    "disk_percent": 21.07,
+                    "network_in_bytes": 279000.09,
+                    "network_out_bytes": 133342.79
+                  },
+                  "after": {
+                    "cpu_percent": 21.61,
+                    "memory_percent": 29.31,
+                    "disk_percent": 27.43,
+                    "network_in_bytes": 363281.37,
+                    "network_out_bytes": 173623.42
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.2
+                },
+                {
+                  "resource_id": "opt-under-2026-1",
+                  "recommendation_id": "7b81f2dd-e4e2-4a02-b65c-35faba173881",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.9,
+                  "before": {
+                    "cpu_percent": 17.12,
+                    "memory_percent": 23.01,
+                    "disk_percent": 21.34,
+                    "network_in_bytes": 267506.01,
+                    "network_out_bytes": 191215.49
+                  },
+                  "after": {
+                    "cpu_percent": 22.26,
+                    "memory_percent": 29.92,
+                    "disk_percent": 27.75,
+                    "network_in_bytes": 347862.17,
+                    "network_out_bytes": 248654.73
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.1
+                },
+                {
+                  "resource_id": "opt-under-2026-2",
+                  "recommendation_id": "9a9d0111-b63a-4a4e-8e58-36d9e1c6e0c6",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 77.2,
+                  "before": {
+                    "cpu_percent": 19.65,
+                    "memory_percent": 23.84,
+                    "disk_percent": 22.51,
+                    "network_in_bytes": 237978.13,
+                    "network_out_bytes": 151191.43
+                  },
+                  "after": {
+                    "cpu_percent": 25.45,
+                    "memory_percent": 30.88,
+                    "disk_percent": 29.16,
+                    "network_in_bytes": 308261.83,
+                    "network_out_bytes": 195843.82
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 22.8
+                },
+                {
+                  "resource_id": "opt-under-2026-3",
+                  "recommendation_id": "350db524-ffab-4ce3-9465-707f682b4184",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.9,
+                  "before": {
+                    "cpu_percent": 19.07,
+                    "memory_percent": 20.55,
+                    "disk_percent": 22.9,
+                    "network_in_bytes": 217448.22,
+                    "network_out_bytes": 225919.15
+                  },
+                  "after": {
+                    "cpu_percent": 24.8,
+                    "memory_percent": 26.72,
+                    "disk_percent": 29.78,
+                    "network_in_bytes": 282767.52,
+                    "network_out_bytes": 293783.03
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.1
+                }
+              ],
+              "recommendations": [
+                {
+                  "id": "f4401f95-8f1a-45a6-8924-97dc1eef3430",
+                  "resource_id": "opt-under-2026-0",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=17%, mem=23%, disk=21%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.2,
+                  "savings_measured": true,
+                  "current_cpu": 16.6,
+                  "current_memory": 22.5,
+                  "current_disk": 21.1
+                },
+                {
+                  "id": "7b81f2dd-e4e2-4a02-b65c-35faba173881",
+                  "resource_id": "opt-under-2026-1",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=17%, mem=23%, disk=21%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.1,
+                  "savings_measured": true,
+                  "current_cpu": 17.1,
+                  "current_memory": 23.0,
+                  "current_disk": 21.3
+                },
+                {
+                  "id": "9a9d0111-b63a-4a4e-8e58-36d9e1c6e0c6",
+                  "resource_id": "opt-under-2026-2",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=20%, mem=24%, disk=23%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 22.8,
+                  "savings_measured": true,
+                  "current_cpu": 19.6,
+                  "current_memory": 23.8,
+                  "current_disk": 22.5
+                },
+                {
+                  "id": "350db524-ffab-4ce3-9465-707f682b4184",
+                  "resource_id": "opt-under-2026-3",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=19%, mem=21%, disk=23%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.1,
+                  "savings_measured": true,
+                  "current_cpu": 19.1,
+                  "current_memory": 20.6,
+                  "current_disk": 22.9
+                },
+                {
+                  "id": "e5c5e6b5-583d-499b-8e88-f06b545c3977",
+                  "resource_id": "opt-over-2026-0",
+                  "decision": "scale_out",
+                  "reason": "CPU at 92% (trend stable); memory at 88% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 92.1,
+                  "current_memory": 88.1,
+                  "current_disk": 52.1
+                },
+                {
+                  "id": "c246a5a8-7189-407f-b148-537ca76a72a7",
+                  "resource_id": "opt-over-2026-1",
+                  "decision": "scale_out",
+                  "reason": "CPU at 94% (trend stable); memory at 89% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 93.6,
+                  "current_memory": 88.8,
+                  "current_disk": 60.0
+                }
+              ],
+              "mean_measured_savings_percent": 23.05,
+              "estimated_unverified_savings_percent": 0.0,
+              "measured_savings_percent_sum": 92.2,
+              "note": "Savings are marked measured only after post-optimization utilization was re-measured under the reduced capacity in the simulated ledger; actual cloud billing impact is not available (N/A)."
+            },
+            "notes": "Orchestrator arm: identical observation stream via the A2A bus; fresh non-persisted model per trial; predictions trigger the remediation agent only for critical resources."
+          },
+          {
+            "arm": "orchestrator",
+            "trial": 1,
+            "seed": 2027,
+            "wall_duration_seconds": 2.366,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 5,
+                "fp": 1,
+                "fn": 0,
+                "tp": 7
+              },
+              "tp": 7,
+              "fp": 1,
+              "tn": 5,
+              "fn": 0,
+              "precision": 0.875,
+              "recall": 1.0,
+              "f1_score": 0.933333,
+              "accuracy": 0.923077,
+              "precision_percent": 87.5,
+              "recall_percent": 100.0,
+              "f1_score_percent": 93.33,
+              "accuracy_percent": 92.31,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.011095,
+            "detections": 8,
+            "incidents": {
+              "total": 8,
+              "resolved": 6,
+              "failed": 0,
+              "blocked": 2,
+              "escalated": 0
+            },
+            "mttr_seconds": 1.42,
+            "sla_adherence_percent": 100.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 6,
+            "incident_durations_seconds": [],
+            "remediation_success_rate": 1.0,
+            "remediation": {
+              "total": 8,
+              "executed": 6,
+              "successes": 6,
+              "failures": 0,
+              "blocked": 2,
+              "verified": 6,
+              "rollbacks": 0,
+              "success_rate_percent": 100.0
+            },
+            "policy": {
+              "verified_outcomes": 6,
+              "total_outcomes": 8,
+              "verified_success_rate": 1.0
+            },
+            "remediation_health": {
+              "execution_attempts": 6,
+              "execution_successes": 6,
+              "verifications_performed": 6,
+              "verification_passed": 6,
+              "blocked": 2,
+              "rollbacks": 0,
+              "escalations": 0
+            },
+            "optimization": {
+              "experiment": "simulated_capacity_ledger",
+              "recommendations_total": 6,
+              "by_decision": {
+                "scale_in": 4,
+                "scale_out": 2
+              },
+              "applied_count": 4,
+              "applied": [
+                {
+                  "resource_id": "opt-under-2027-0",
+                  "recommendation_id": "47dec8a9-0ce6-444a-b2a3-d625f1ff519b",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.7,
+                  "before": {
+                    "cpu_percent": 16.54,
+                    "memory_percent": 22.32,
+                    "disk_percent": 18.08,
+                    "network_in_bytes": 198372.24,
+                    "network_out_bytes": 172791.04
+                  },
+                  "after": {
+                    "cpu_percent": 21.56,
+                    "memory_percent": 29.1,
+                    "disk_percent": 23.57,
+                    "network_in_bytes": 258633.95,
+                    "network_out_bytes": 225281.67
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.3
+                },
+                {
+                  "resource_id": "opt-under-2027-1",
+                  "recommendation_id": "4eabdaa4-e14e-411f-aae9-340b492bbc92",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.3,
+                  "before": {
+                    "cpu_percent": 20.52,
+                    "memory_percent": 20.92,
+                    "disk_percent": 19.08,
+                    "network_in_bytes": 239300.53,
+                    "network_out_bytes": 155968.59
+                  },
+                  "after": {
+                    "cpu_percent": 26.89,
+                    "memory_percent": 27.42,
+                    "disk_percent": 25.01,
+                    "network_in_bytes": 313631.1,
+                    "network_out_bytes": 204414.93
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.7
+                },
+                {
+                  "resource_id": "opt-under-2027-2",
+                  "recommendation_id": "fe916421-554b-4d9d-a6ff-4f3214ced73c",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.6,
+                  "before": {
+                    "cpu_percent": 19.43,
+                    "memory_percent": 20.38,
+                    "disk_percent": 21.96,
+                    "network_in_bytes": 195324.39,
+                    "network_out_bytes": 153111.71
+                  },
+                  "after": {
+                    "cpu_percent": 25.37,
+                    "memory_percent": 26.61,
+                    "disk_percent": 28.67,
+                    "network_in_bytes": 254992.68,
+                    "network_out_bytes": 199884.74
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.4
+                },
+                {
+                  "resource_id": "opt-under-2027-3",
+                  "recommendation_id": "b3dd1a9c-b84a-4b40-8455-3411c43608e8",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 77.4,
+                  "before": {
+                    "cpu_percent": 19.76,
+                    "memory_percent": 24.68,
+                    "disk_percent": 23.14,
+                    "network_in_bytes": 213793.5,
+                    "network_out_bytes": 149703.64
+                  },
+                  "after": {
+                    "cpu_percent": 25.53,
+                    "memory_percent": 31.89,
+                    "disk_percent": 29.9,
+                    "network_in_bytes": 276218.99,
+                    "network_out_bytes": 193415.56
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 22.6
+                }
+              ],
+              "recommendations": [
+                {
+                  "id": "47dec8a9-0ce6-444a-b2a3-d625f1ff519b",
+                  "resource_id": "opt-under-2027-0",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=17%, mem=22%, disk=18%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.3,
+                  "savings_measured": true,
+                  "current_cpu": 16.5,
+                  "current_memory": 22.3,
+                  "current_disk": 18.1
+                },
+                {
+                  "id": "4eabdaa4-e14e-411f-aae9-340b492bbc92",
+                  "resource_id": "opt-under-2027-1",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=21%, mem=21%, disk=19%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.7,
+                  "savings_measured": true,
+                  "current_cpu": 20.5,
+                  "current_memory": 20.9,
+                  "current_disk": 19.1
+                },
+                {
+                  "id": "fe916421-554b-4d9d-a6ff-4f3214ced73c",
+                  "resource_id": "opt-under-2027-2",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=19%, mem=20%, disk=22%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.4,
+                  "savings_measured": true,
+                  "current_cpu": 19.4,
+                  "current_memory": 20.4,
+                  "current_disk": 22.0
+                },
+                {
+                  "id": "b3dd1a9c-b84a-4b40-8455-3411c43608e8",
+                  "resource_id": "opt-under-2027-3",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=20%, mem=25%, disk=23%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 22.6,
+                  "savings_measured": true,
+                  "current_cpu": 19.8,
+                  "current_memory": 24.7,
+                  "current_disk": 23.1
+                },
+                {
+                  "id": "76089b57-5c75-4b4a-9886-93ed4664982e",
+                  "resource_id": "opt-over-2027-0",
+                  "decision": "scale_out",
+                  "reason": "CPU at 92% (trend stable); memory at 86% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 92.4,
+                  "current_memory": 86.0,
+                  "current_disk": 53.5
+                },
+                {
+                  "id": "988213c3-557b-40f9-a61b-50eb702aadfd",
+                  "resource_id": "opt-over-2027-1",
+                  "decision": "scale_out",
+                  "reason": "CPU at 89% (trend stable); memory at 89% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 89.0,
+                  "current_memory": 88.8,
+                  "current_disk": 53.7
+                }
+              ],
+              "mean_measured_savings_percent": 23.25,
+              "estimated_unverified_savings_percent": 0.0,
+              "measured_savings_percent_sum": 93.0,
+              "note": "Savings are marked measured only after post-optimization utilization was re-measured under the reduced capacity in the simulated ledger; actual cloud billing impact is not available (N/A)."
+            },
+            "notes": "Orchestrator arm: identical observation stream via the A2A bus; fresh non-persisted model per trial; predictions trigger the remediation agent only for critical resources."
+          },
+          {
+            "arm": "orchestrator",
+            "trial": 2,
+            "seed": 2028,
+            "wall_duration_seconds": 3.748,
+            "classification": {
+              "confusion_matrix": {
+                "tn": 5,
+                "fp": 1,
+                "fn": 0,
+                "tp": 7
+              },
+              "tp": 7,
+              "fp": 1,
+              "tn": 5,
+              "fn": 0,
+              "precision": 0.875,
+              "recall": 1.0,
+              "f1_score": 0.933333,
+              "accuracy": 0.923077,
+              "precision_percent": 87.5,
+              "recall_percent": 100.0,
+              "f1_score_percent": 93.33,
+              "accuracy_percent": 92.31,
+              "sample_count": 13
+            },
+            "detection_latency_seconds": 0.011395,
+            "detections": 8,
+            "incidents": {
+              "total": 8,
+              "resolved": 7,
+              "failed": 0,
+              "blocked": 1,
+              "escalated": 0
+            },
+            "mttr_seconds": 1.59,
+            "sla_adherence_percent": 100.0,
+            "sla_target_seconds": 3.0,
+            "resolved_sample_size": 7,
+            "incident_durations_seconds": [],
+            "remediation_success_rate": 1.0,
+            "remediation": {
+              "total": 8,
+              "executed": 7,
+              "successes": 7,
+              "failures": 0,
+              "blocked": 1,
+              "verified": 7,
+              "rollbacks": 0,
+              "success_rate_percent": 100.0
+            },
+            "policy": {
+              "verified_outcomes": 7,
+              "total_outcomes": 8,
+              "verified_success_rate": 1.0
+            },
+            "remediation_health": {
+              "execution_attempts": 7,
+              "execution_successes": 7,
+              "verifications_performed": 7,
+              "verification_passed": 7,
+              "blocked": 1,
+              "rollbacks": 0,
+              "escalations": 0
+            },
+            "optimization": {
+              "experiment": "simulated_capacity_ledger",
+              "recommendations_total": 6,
+              "by_decision": {
+                "scale_in": 4,
+                "scale_out": 2
+              },
+              "applied_count": 4,
+              "applied": [
+                {
+                  "resource_id": "opt-under-2028-0",
+                  "recommendation_id": "db87b4eb-484d-4c8c-9740-d75f31eebd31",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.3,
+                  "before": {
+                    "cpu_percent": 17.78,
+                    "memory_percent": 20.89,
+                    "disk_percent": 18.17,
+                    "network_in_bytes": 204344.61,
+                    "network_out_bytes": 245116.46
+                  },
+                  "after": {
+                    "cpu_percent": 23.3,
+                    "memory_percent": 27.38,
+                    "disk_percent": 23.81,
+                    "network_in_bytes": 267817.31,
+                    "network_out_bytes": 321253.55
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.7
+                },
+                {
+                  "resource_id": "opt-under-2028-1",
+                  "recommendation_id": "1599b92f-7ee3-4d26-aa85-9979105750bb",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.5,
+                  "before": {
+                    "cpu_percent": 19.28,
+                    "memory_percent": 20.94,
+                    "disk_percent": 21.74,
+                    "network_in_bytes": 203339.68,
+                    "network_out_bytes": 120072.26
+                  },
+                  "after": {
+                    "cpu_percent": 25.2,
+                    "memory_percent": 27.37,
+                    "disk_percent": 28.42,
+                    "network_in_bytes": 265803.5,
+                    "network_out_bytes": 156957.2
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.5
+                },
+                {
+                  "resource_id": "opt-under-2028-2",
+                  "recommendation_id": "cb29cc4d-76ec-49d9-9e8a-25d2cfc36184",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.9,
+                  "before": {
+                    "cpu_percent": 20.54,
+                    "memory_percent": 23.06,
+                    "disk_percent": 21.32,
+                    "network_in_bytes": 272948.42,
+                    "network_out_bytes": 245239.22
+                  },
+                  "after": {
+                    "cpu_percent": 26.71,
+                    "memory_percent": 29.99,
+                    "disk_percent": 27.72,
+                    "network_in_bytes": 354939.43,
+                    "network_out_bytes": 318906.66
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.1
+                },
+                {
+                  "resource_id": "opt-under-2028-3",
+                  "recommendation_id": "49a4a95b-e390-49f3-9ba8-51795b45e8cd",
+                  "decision": "scale_in",
+                  "capacity_before_units": 100.0,
+                  "capacity_after_units": 76.4,
+                  "before": {
+                    "cpu_percent": 16.07,
+                    "memory_percent": 21.5,
+                    "disk_percent": 21.49,
+                    "network_in_bytes": 194198.67,
+                    "network_out_bytes": 245169.5
+                  },
+                  "after": {
+                    "cpu_percent": 21.03,
+                    "memory_percent": 28.14,
+                    "disk_percent": 28.13,
+                    "network_in_bytes": 254186.74,
+                    "network_out_bytes": 320902.49
+                  },
+                  "post_measurement_verified": true,
+                  "measured_savings_percent": 23.6
+                }
+              ],
+              "recommendations": [
+                {
+                  "id": "db87b4eb-484d-4c8c-9740-d75f31eebd31",
+                  "resource_id": "opt-under-2028-0",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=18%, mem=21%, disk=18%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.7,
+                  "savings_measured": true,
+                  "current_cpu": 17.8,
+                  "current_memory": 20.9,
+                  "current_disk": 18.2
+                },
+                {
+                  "id": "1599b92f-7ee3-4d26-aa85-9979105750bb",
+                  "resource_id": "opt-under-2028-1",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=19%, mem=21%, disk=22%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.5,
+                  "savings_measured": true,
+                  "current_cpu": 19.3,
+                  "current_memory": 20.9,
+                  "current_disk": 21.7
+                },
+                {
+                  "id": "cb29cc4d-76ec-49d9-9e8a-25d2cfc36184",
+                  "resource_id": "opt-under-2028-2",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=21%, mem=23%, disk=21%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.1,
+                  "savings_measured": true,
+                  "current_cpu": 20.5,
+                  "current_memory": 23.1,
+                  "current_disk": 21.3
+                },
+                {
+                  "id": "49a4a95b-e390-49f3-9ba8-51795b45e8cd",
+                  "resource_id": "opt-under-2028-3",
+                  "decision": "scale_in",
+                  "reason": "Low utilization (cpu=16%, mem=22%, disk=21%)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": 23.6,
+                  "savings_measured": true,
+                  "current_cpu": 16.1,
+                  "current_memory": 21.5,
+                  "current_disk": 21.5
+                },
+                {
+                  "id": "7bdd016a-8eae-40e7-9267-67ed7988e878",
+                  "resource_id": "opt-over-2028-0",
+                  "decision": "scale_out",
+                  "reason": "CPU at 89% (trend stable); memory at 86% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 89.4,
+                  "current_memory": 86.5,
+                  "current_disk": 55.0
+                },
+                {
+                  "id": "26c211e5-fd82-4e72-a876-ae9b69783b71",
+                  "resource_id": "opt-over-2028-1",
+                  "decision": "scale_out",
+                  "reason": "CPU at 89% (trend stable); memory at 89% (trend stable)",
+                  "confidence": 0.8,
+                  "estimated_savings_percent": null,
+                  "savings_measured": false,
+                  "current_cpu": 88.5,
+                  "current_memory": 88.5,
+                  "current_disk": 54.1
+                }
+              ],
+              "mean_measured_savings_percent": 23.48,
+              "estimated_unverified_savings_percent": 0.0,
+              "measured_savings_percent_sum": 93.9,
+              "note": "Savings are marked measured only after post-optimization utilization was re-measured under the reduced capacity in the simulated ledger; actual cloud billing impact is not available (N/A)."
+            },
+            "notes": "Orchestrator arm: identical observation stream via the A2A bus; fresh non-persisted model per trial; predictions trigger the remediation agent only for critical resources."
+          }
+        ],
+        "metrics": {
+          "precision": {
+            "n": 3,
+            "mean": 0.875,
+            "std": 0.0,
+            "ci95_low": 0.875,
+            "ci95_high": 0.875,
+            "min": 0.875,
+            "max": 0.875,
+            "values": [
+              0.875,
+              0.875,
+              0.875
+            ]
+          },
+          "recall": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "ci95_low": 1.0,
+            "ci95_high": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "f1_score": {
+            "n": 3,
+            "mean": 0.933333,
+            "std": 0.0,
+            "ci95_low": 0.933333,
+            "ci95_high": 0.933333,
+            "min": 0.933333,
+            "max": 0.933333,
+            "values": [
+              0.933333,
+              0.933333,
+              0.933333
+            ]
+          },
+          "accuracy": {
+            "n": 3,
+            "mean": 0.923077,
+            "std": 0.0,
+            "ci95_low": 0.923077,
+            "ci95_high": 0.923077,
+            "min": 0.923077,
+            "max": 0.923077,
+            "values": [
+              0.923077,
+              0.923077,
+              0.923077
+            ]
+          },
+          "mttr_seconds": {
+            "n": 3,
+            "mean": 1.46,
+            "std": 0.115326,
+            "ci95_low": 1.329497,
+            "ci95_high": 1.590503,
+            "min": 1.37,
+            "max": 1.59,
+            "values": [
+              1.37,
+              1.42,
+              1.59
+            ]
+          },
+          "sla_adherence_percent": {
+            "n": 3,
+            "mean": 100.0,
+            "std": 0.0,
+            "ci95_low": 100.0,
+            "ci95_high": 100.0,
+            "min": 100.0,
+            "max": 100.0,
+            "values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "remediation_success_rate": {
+            "n": 3,
+            "mean": 0.952367,
+            "std": 0.082503,
+            "ci95_low": 0.859005,
+            "ci95_high": 1.045728,
+            "min": 0.8571,
+            "max": 1.0,
+            "values": [
+              0.8571,
+              1.0,
+              1.0
+            ]
+          },
+          "detection_latency_seconds": {
+            "n": 3,
+            "mean": 0.011265,
+            "std": 0.000154,
+            "ci95_low": 0.011091,
+            "ci95_high": 0.011439,
+            "min": 0.011095,
+            "max": 0.011395,
+            "values": [
+              0.011305,
+              0.011095,
+              0.011395
+            ]
+          },
+          "optimization_mean_measured_savings_percent": {
+            "n": 3,
+            "mean": 23.26,
+            "std": 0.215174,
+            "ci95_low": 23.016507,
+            "ci95_high": 23.503493,
+            "min": 23.05,
+            "max": 23.48,
+            "values": [
+              23.05,
+              23.25,
+              23.48
+            ]
+          }
+        },
+        "confusion_matrix": {
+          "tn": 15,
+          "fp": 3,
+          "fn": 0,
+          "tp": 21
+        },
+        "pooled_classification": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1_score": 0.933333,
+          "accuracy": 0.923077,
+          "precision_percent": 87.5,
+          "recall_percent": 100.0,
+          "f1_score_percent": 93.33,
+          "accuracy_percent": 92.31
+        },
+        "sample_counts": {
+          "observations_total": 39,
+          "faults_total": 21,
+          "non_faults_total": 18,
+          "predicted_positives_total": 24,
+          "true_positives_total": 21,
+          "false_positives_total": 3,
+          "true_negatives_total": 15,
+          "false_negatives_total": 0,
+          "incidents_total": 24,
+          "resolved_incidents_total": 19,
+          "failed_incidents_total": 0,
+          "blocked_incidents_total": 4,
+          "escalated_incidents_total": 1
+        }
+      }
+    }
+  },
+  "comparison": {
+    "metrics": {
+      "precision": {
+        "label": "Classification precision",
+        "unit": "ratio (0-1)",
+        "direction": "higher",
+        "baseline": 0.714286,
+        "orchestrator": 0.875,
+        "delta": 0.160714,
+        "delta_percent": 22.5,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          0.714286,
+          0.714286
+        ],
+        "orchestrator_ci95": [
+          0.875,
+          0.875
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "recall": {
+        "label": "Classification recall",
+        "unit": "ratio (0-1)",
+        "direction": "higher",
+        "baseline": 0.714286,
+        "orchestrator": 1.0,
+        "delta": 0.285714,
+        "delta_percent": 40.0,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          0.714286,
+          0.714286
+        ],
+        "orchestrator_ci95": [
+          1.0,
+          1.0
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "f1_score": {
+        "label": "Classification F1 score",
+        "unit": "ratio (0-1)",
+        "direction": "higher",
+        "baseline": 0.714286,
+        "orchestrator": 0.933333,
+        "delta": 0.219047,
+        "delta_percent": 30.67,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          0.714286,
+          0.714286
+        ],
+        "orchestrator_ci95": [
+          0.933333,
+          0.933333
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "accuracy": {
+        "label": "Classification accuracy",
+        "unit": "ratio (0-1)",
+        "direction": "higher",
+        "baseline": 0.692308,
+        "orchestrator": 0.923077,
+        "delta": 0.230769,
+        "delta_percent": 33.33,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          0.692308,
+          0.692308
+        ],
+        "orchestrator_ci95": [
+          0.923077,
+          0.923077
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "mttr_seconds": {
+        "label": "Mean time to resolve",
+        "unit": "seconds",
+        "direction": "lower",
+        "baseline": 6.0013,
+        "orchestrator": 1.46,
+        "delta": -4.5413,
+        "delta_percent": -75.67,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          6.001187,
+          6.001413
+        ],
+        "orchestrator_ci95": [
+          1.329497,
+          1.590503
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "sla_adherence_percent": {
+        "label": "SLA adherence",
+        "unit": "percent (0-100)",
+        "direction": "higher",
+        "baseline": 0.0,
+        "orchestrator": 100.0,
+        "delta": 100.0,
+        "delta_percent": null,
+        "better_arm": "orchestrator",
+        "baseline_ci95": [
+          0.0,
+          0.0
+        ],
+        "orchestrator_ci95": [
+          100.0,
+          100.0
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "remediation_success_rate": {
+        "label": "Remediation success rate",
+        "unit": "ratio (0-1)",
+        "direction": "higher",
+        "baseline": 1.0,
+        "orchestrator": 0.952367,
+        "delta": -0.047633,
+        "delta_percent": -4.76,
+        "better_arm": "baseline",
+        "baseline_ci95": [
+          1.0,
+          1.0
+        ],
+        "orchestrator_ci95": [
+          0.859005,
+          1.045728
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "detection_latency_seconds": {
+        "label": "Detection latency",
+        "unit": "seconds",
+        "direction": "lower",
+        "baseline": 0.0,
+        "orchestrator": 0.011265,
+        "delta": 0.011265,
+        "delta_percent": null,
+        "better_arm": "baseline",
+        "baseline_ci95": [
+          0.0,
+          0.0
+        ],
+        "orchestrator_ci95": [
+          0.011091,
+          0.011439
+        ],
+        "baseline_n": 3,
+        "orchestrator_n": 3,
+        "available": true
+      },
+      "optimization_mean_measured_savings_percent": {
+        "label": "Mean measured optimization savings per applied resource",
+        "unit": "percent (0-100)",
+        "direction": "higher",
+        "baseline": null,
+        "orchestrator": 23.26,
+        "delta": null,
+        "delta_percent": null,
+        "better_arm": null,
+        "baseline_ci95": [
+          null,
+          null
+        ],
+        "orchestrator_ci95": [
+          23.016507,
+          23.503493
+        ],
+        "baseline_n": 0,
+        "orchestrator_n": 3,
+        "available": false
+      }
+    },
+    "classification": {
+      "baseline": {
+        "confusion_matrix": {
+          "tn": 12,
+          "fp": 6,
+          "fn": 6,
+          "tp": 15
+        },
+        "pooled": {
+          "precision": 0.714286,
+          "recall": 0.714286,
+          "f1_score": 0.714286,
+          "accuracy": 0.692308,
+          "precision_percent": 71.43,
+          "recall_percent": 71.43,
+          "f1_score_percent": 71.43,
+          "accuracy_percent": 69.23
+        }
+      },
+      "orchestrator": {
+        "confusion_matrix": {
+          "tn": 15,
+          "fp": 3,
+          "fn": 0,
+          "tp": 21
+        },
+        "pooled": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1_score": 0.933333,
+          "accuracy": 0.923077,
+          "precision_percent": 87.5,
+          "recall_percent": 100.0,
+          "f1_score_percent": 93.33,
+          "accuracy_percent": 92.31
+        }
+      }
+    },
+    "confusion_matrices": {
+      "baseline": {
+        "tn": 12,
+        "fp": 6,
+        "fn": 6,
+        "tp": 15
+      },
+      "orchestrator": {
+        "tn": 15,
+        "fp": 3,
+        "fn": 0,
+        "tp": 21
+      }
+    },
+    "sample_counts": {
+      "baseline": {
+        "observations_total": 39,
+        "faults_total": 21,
+        "non_faults_total": 18,
+        "predicted_positives_total": 21,
+        "true_positives_total": 15,
+        "false_positives_total": 6,
+        "true_negatives_total": 12,
+        "false_negatives_total": 6,
+        "incidents_total": 21,
+        "resolved_incidents_total": 21,
+        "failed_incidents_total": 0,
+        "blocked_incidents_total": 0,
+        "escalated_incidents_total": 0
+      },
+      "orchestrator": {
+        "observations_total": 39,
+        "faults_total": 21,
+        "non_faults_total": 18,
+        "predicted_positives_total": 24,
+        "true_positives_total": 21,
+        "false_positives_total": 3,
+        "true_negatives_total": 15,
+        "false_negatives_total": 0,
+        "incidents_total": 24,
+        "resolved_incidents_total": 19,
+        "failed_incidents_total": 0,
+        "blocked_incidents_total": 4,
+        "escalated_incidents_total": 1
+      }
+    },
+    "optimization_before_after": {
+      "baseline": null,
+      "baseline_status": "N/A (reactive baseline has no optimization engine)",
+      "orchestrator": {
+        "recommendations_total": 6,
+        "applied_count": 4,
+        "mean_measured_savings_percent": 23.05,
+        "estimated_unverified_savings_percent": 0.0,
+        "before_after": [
+          {
+            "resource_id": "opt-under-2026-0",
+            "recommendation_id": "f4401f95-8f1a-45a6-8924-97dc1eef3430",
+            "decision": "scale_in",
+            "capacity_before_units": 100.0,
+            "capacity_after_units": 76.8,
+            "before": {
+              "cpu_percent": 16.6,
+              "memory_percent": 22.51,
+              "disk_percent": 21.07,
+              "network_in_bytes": 279000.09,
+              "network_out_bytes": 133342.79
+            },
+            "after": {
+              "cpu_percent": 21.61,
+              "memory_percent": 29.31,
+              "disk_percent": 27.43,
+              "network_in_bytes": 363281.37,
+              "network_out_bytes": 173623.42
+            },
+            "post_measurement_verified": true,
+            "measured_savings_percent": 23.2
+          },
+          {
+            "resource_id": "opt-under-2026-1",
+            "recommendation_id": "7b81f2dd-e4e2-4a02-b65c-35faba173881",
+            "decision": "scale_in",
+            "capacity_before_units": 100.0,
+            "capacity_after_units": 76.9,
+            "before": {
+              "cpu_percent": 17.12,
+              "memory_percent": 23.01,
+              "disk_percent": 21.34,
+              "network_in_bytes": 267506.01,
+              "network_out_bytes": 191215.49
+            },
+            "after": {
+              "cpu_percent": 22.26,
+              "memory_percent": 29.92,
+              "disk_percent": 27.75,
+              "network_in_bytes": 347862.17,
+              "network_out_bytes": 248654.73
+            },
+            "post_measurement_verified": true,
+            "measured_savings_percent": 23.1
+          },
+          {
+            "resource_id": "opt-under-2026-2",
+            "recommendation_id": "9a9d0111-b63a-4a4e-8e58-36d9e1c6e0c6",
+            "decision": "scale_in",
+            "capacity_before_units": 100.0,
+            "capacity_after_units": 77.2,
+            "before": {
+              "cpu_percent": 19.65,
+              "memory_percent": 23.84,
+              "disk_percent": 22.51,
+              "network_in_bytes": 237978.13,
+              "network_out_bytes": 151191.43
+            },
+            "after": {
+              "cpu_percent": 25.45,
+              "memory_percent": 30.88,
+              "disk_percent": 29.16,
+              "network_in_bytes": 308261.83,
+              "network_out_bytes": 195843.82
+            },
+            "post_measurement_verified": true,
+            "measured_savings_percent": 22.8
+          },
+          {
+            "resource_id": "opt-under-2026-3",
+            "recommendation_id": "350db524-ffab-4ce3-9465-707f682b4184",
+            "decision": "scale_in",
+            "capacity_before_units": 100.0,
+            "capacity_after_units": 76.9,
+            "before": {
+              "cpu_percent": 19.07,
+              "memory_percent": 20.55,
+              "disk_percent": 22.9,
+              "network_in_bytes": 217448.22,
+              "network_out_bytes": 225919.15
+            },
+            "after": {
+              "cpu_percent": 24.8,
+              "memory_percent": 26.72,
+              "disk_percent": 29.78,
+              "network_in_bytes": 282767.52,
+              "network_out_bytes": 293783.03
+            },
+            "post_measurement_verified": true,
+            "measured_savings_percent": 23.1
+          }
+        ]
+      },
+      "note": "Actual before/after measurements use a simulated capacity ledger; actual cloud billing savings are unavailable (N/A)."
+    }
+  },
+  "conclusion": "Across 3 paired trial(s), 39 labelled observations per arm, and an SLA target of 3.0s, the measured results are: Classification precision: baseline 0.714 vs orchestrator 0.875 (delta +0.161; favours orchestrator). Classification recall: baseline 0.714 vs orchestrator 1.000 (delta +0.286; favours orchestrator). Classification F1 score: baseline 0.714 vs orchestrator 0.933 (delta +0.219; favours orchestrator). Mean time to resolve: baseline 6.001s vs orchestrator 1.460s (delta -4.541; favours orchestrator). SLA adherence: baseline 0.00% vs orchestrator 100.00% (delta +100.000; favours orchestrator). Remediation success rate: baseline 1.000 vs orchestrator 0.952 (delta -0.048; favours baseline). Mean measured optimization savings per applied resource: N/A (baseline=N/A, orchestrator=23.26%). Orchestrator incidents: 24 total, 19 resolved, 0 failed, 4 blocked by the critical-resource approval gate, 1 escalated. All values were measured in the simulated environment (compressed wall-clock timescales and rule-derived weak labels for the predictive model); they are not production claims. Metrics without samples are reported as N/A."
+}
